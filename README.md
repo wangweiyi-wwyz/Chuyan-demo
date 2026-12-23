@@ -1,84 +1,95 @@
-# 储研 Chuyan｜储能项目投资测算展示版
+# Chuyan | Energy Storage Investment Modeling Demo
 
-[English README](README.en.md) · [在线体验](https://wangweiyi-wwyz.github.io/Chuyan-demo/)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Live demo](https://wangweiyi-wwyz.github.io/Chuyan-demo/)
 
-储研是一款面向储能项目初步投资分析的浏览器工具。你可以调整项目、收入、成本和融资假设，比较不同情景下的项目回报与现金流，并查看测算结果如何反映到财务报表中。
+Chuyan is a browser-based tool for preliminary investment analysis of energy storage projects. Adjust project, revenue, cost, and financing assumptions to compare returns and cash flows across scenarios and see how the results flow into the financial statements.
 
-## 主要功能
+## Features
 
-### 项目工作台
+### Project dashboard
 
-- 工作台集中显示当前项目的额定功率、储能容量、建设投资和融资比例。通过配置进度进入各参数页，并在首页切换全投资和项目资本金口径，预览三情景 IRR。
+- The dashboard shows rated power, energy capacity, construction investment, and the debt share. Its setup checklist links to the input pages, and the return preview switches between project and equity IRR across the three scenarios.
 
-### 项目与时间轴
+### Project and timeline
 
-填写项目名称、所在城市、项目阶段、建设开始日、建设期和运营期。示例采用山西独立储能电站、半年建设期和 20 年运营期。页面自动推导商业运营日和运营结束日，并可分别设置全投资与资本金折现率，记录参数来源及备注。
+Enter the project name, city, stage, construction start date, construction period, and operating life. The sample is a standalone storage project in Shanxi with six months of construction and 20 years of operation. The page derives commercial operation and operating end dates and lets users specify separate project and equity discount rates, input sources, and notes.
 
-### 技术与运行
+### Technical and operating assumptions
 
-配置磷酸铁锂电站的额定功率和容量、SOC 运行范围、充放电效率、运行计划及容量衰减。实时预览初始可用容量、往返效率和首年交流侧放电量，为后续收益测算提供电量基础。
+Set rated power and energy capacity, state-of-charge limits, charge and discharge efficiency, the operating schedule, and degradation for a lithium iron phosphate (LFP) system. Preview initial usable capacity, round-trip efficiency, and first-year AC discharge energy before allocating energy to revenue streams.
 
-### 投资与运营成本
+### Capital and operating costs
 
-- 按含税或不含税口径录入建设投资，逐项设置进项税率、抵扣比例、折旧年限和残值率，查看资产入账基数。
-- 配置首年固定运营费用及年增长率，按运营年安排补容或电池更换，记录退役与新装容量、停机和旧设备回收。通过费用图表和年度明细核对运营支出、更新投资和税额。
+- Enter construction costs on a tax-inclusive or tax-exclusive basis. Set input VAT, the deductible share, useful life, and residual value for each asset and review its initial carrying amount.
+- Set first-year fixed operating costs and their annual escalation. Schedule capacity augmentation or battery replacement and record retired and installed capacity, downtime, and proceeds from retired equipment. Review annual operating payments, renewal investment, and taxes in charts and tables.
 
-### 收益配置
+### Revenue assumptions
 
-- **现货交易**。配置购电价、售电价、价格增幅和交易费，结合运行假设估算购电支出与放电收入。
-- **辅助服务**。分别设置调峰、一次调频和二次调频的资源预留、服务量、结算价、性能系数及考核扣减。
-- **容量与其他收入**。按需启用容量补偿、容量租赁及其他经营收入。容量类收入可设置合格或签约容量、年单价、履约系数和有效期。
-- **年度收益预览**。切换趋势图和柱状图，查看营业收入、购电及交易费和两者差额。展开年度明细核对放电量、含税与不含税收入及各项支出。
+- **Spot trading.** Set purchase and sale prices, their escalation rates, and transaction fees. The model combines these inputs with operating assumptions to estimate power purchases and sales.
+- **Ancillary services.** Configure reserved resources, service volume, settlement prices, performance factors, and deductions separately for peak shaving and primary and secondary frequency regulation.
+- **Capacity and other revenue.** Enable capacity compensation, capacity leasing, and other operating revenue as applicable. Capacity revenue can be modeled using eligible or contracted capacity, annual rates, performance factors, and effective periods.
+- **Annual revenue preview.** Switch between trend and bar charts to review operating revenue, power purchases and transaction fees, and the difference between them. Expand the annual table to check discharge energy, tax-inclusive and tax-exclusive revenue, and expenses.
 
-### 融资与税务
+### Financing and taxes
 
-配置单笔银行贷款的融资比例、利率、期限和还款方式，支持等额本金与等额本息。建设期只宽限本金，利息由项目资本金支付。按项目公司设置增值税、附加和所得税假设，配置应收应付周转与最低现金储备，并查看初始资金安排、逐年还本付息以及税费和营运资本预览。
+Configure one bank loan with an adjustable debt share, interest rate, term, and repayment method. The model supports equal principal and equal total payments. During construction, principal is deferred and interest is funded by equity. Set project-company VAT, surtaxes, and income tax assumptions, along with receivable and payable days and a minimum cash reserve. Preview initial funding, annual debt service, taxes, and working capital.
 
-### 三情景设置与测算结果
+### Scenario settings and investment results
 
-- 为悲观、基准和乐观情景分别设置充放电价格、日循环次数、辅助服务收入、固定运营费用和更新投资系数，在同一项目基础上比较经营假设。
-- 全投资按无融资现金流评价，项目资本金计入借款、还本付息及股东投入与回收。结果页汇总 IRR、NPV、回收期等指标，并可切换情景及评价口径查看现金流与风险明细。
-- 投决分析图表辅助查看年度收入、购电支出、偿债压力和资本金 NPV 敏感性。模型采用年度假设，适用于项目初筛和内部投决讨论。
+- Set separate downside, base, and upside factors for charging and discharging prices, daily cycles, ancillary service revenue, fixed operating costs, and renewal investment. The cases share the same underlying project inputs.
+- The project perspective uses unlevered cash flow. The equity perspective reflects borrowing, debt service, and shareholder contributions and distributions. The results page summarizes IRR, NPV, and payback metrics and lets users switch scenarios and perspectives to review cash flow and risk.
+- Investment charts show annual revenue, electricity purchases, debt service pressure, and equity NPV sensitivity. The model uses annual assumptions for preliminary screening and internal investment reviews.
 
-### 财务明细与勾稽校验
+### Financial statements and reconciliation
 
-按情景查看投运期初及逐年利润表、现金流量表、资产负债表、营运资本表、折旧和债务计划表。债务计划列示偿债覆盖率（DSCR）。也可分别查看全投资现金流、项目资本金现金流、日历现金流和分资产折旧。勾稽页展示资产负债平衡、现金滚动、固定资产、债务及增值税等校验的差额和对应期间。
+Select a scenario to review opening and annual figures for the income statement, cash flow statement, balance sheet, working capital schedule, depreciation schedule, and debt schedule. The debt schedule includes the debt service coverage ratio (DSCR). Separate views cover project cash flow, equity cash flow, calendar cash flow, and depreciation by asset. The reconciliation view reports discrepancies and periods for checks such as balance-sheet balance and cash, fixed-asset, debt, and VAT roll-forwards.
 
-### 演示版说明与多端体验
+### Demo scope and device support
 
-演示版说明页列出在线开放功能。参数手动录入，计算和保存均在当前浏览器内完成。Excel 参数导入及 Excel、Word 导出暂未开放。网站支持中英文和日间、夜间主题。桌面端使用侧栏导航，iPhone 端提供折叠菜单、可横向滚动的财务表格及 Safari 主屏幕入口。
+The demo information page lists the features available online. Users enter assumptions manually, and calculations and saved inputs stay in the current browser. Excel input import and Excel and Word exports are unavailable in the public demo. The interface supports Chinese and English and light and dark themes. Desktop uses sidebar navigation. On iPhone, the website offers a collapsible menu, horizontally scrollable financial tables, and a Safari home-screen shortcut.
 
-## 如何使用
+## Using the demo
 
-1. 打开在线展示站，即可进入工作台并使用示例项目。
-2. 调整项目参数和情景假设。
-3. 在首页、情景分析和财务明细中查看更新后的结果。
+1. Open the live demo to go directly to the dashboard and use the sample project.
+2. Adjust the project inputs and scenario assumptions.
+3. Review the updated results on the dashboard, in the scenario comparison, and in the financial statements.
 
-在 iPhone 上，可用 Safari 打开展示站，选择「分享 → 添加到主屏幕」，之后通过储研图标启动。
+On an iPhone, open the demo in Safari and choose **Share → Add to Home Screen** to launch it from the Chuyan icon.
 
-## 本地运行
+## Running locally
 
-项目使用 HTML、CSS 和 JavaScript，无需安装前端依赖或执行构建。如果已安装 Python 3，在仓库根目录运行：
+The project uses HTML, CSS, and JavaScript. It requires no front-end dependencies or build step. With Python 3 installed, run this command from the repository root:
 
 ~~~sh
 python -m http.server 8000 --bind 127.0.0.1
 ~~~
 
-然后打开 [本地页面](http://localhost:8000/)。
+Then open the [local site](http://localhost:8000/).
 
-## 代码入口
+## Architecture
 
-| 文件 | 用途 |
+| Path | Responsibility |
 | --- | --- |
-| `index.html`、`app.js` | 页面入口与应用交互 |
-| `evaluation-core.js`、`finance-core.js`、`statements-core.js` | 投资评价、融资和报表计算 |
-| `dashboard.js`、`decision-charts.js` | 工作台与分析图表 |
-| `localization.js`、`locale-dictionary.js` | 中英文界面 |
-| `mobile.css`、`mobile.js`、`manifest.webmanifest` | 移动端布局、导航及主屏幕入口 |
-| `demo-mode.js` | 公开展示版的功能配置 |
+| `src/model/` | Debt schedules, investment metrics, and financial statement reconciliation |
+| `src/data/` | Project versions, backups, and parameter import and export integrations |
+| `src/ui/`, `src/charts/`, `styles/` | Feature views, data visualization, and layout |
+| `src/i18n/` | Interface translations and language selection |
 
-在线展示由 GitHub Pages 从 `main` 分支根目录发布。
+Project assumptions and scenario multipliers feed the calculation scripts. Scenario results feed the dashboard, charts, and financial statements. Saved project inputs use browser local storage. The entry page loads classic scripts in dependency order, so script additions and moves must preserve that order.
 
-## 展示版范围
+## Key files
 
-计算在浏览器内完成，项目数据保存在当前浏览器。Excel 参数导入及 Excel、Word 导出功能在公开展示版中暂未开放。示例和测算结果用于模型演示和初步分析。
+| File | Purpose |
+| --- | --- |
+| `index.html`, `src/app.js` | Page entry point and application interactions |
+| `src/model/evaluation-core.js`, `src/model/finance-core.js`, `src/model/statements-core.js` | Investment evaluation, financing, and statement calculations |
+| `src/ui/dashboard.js`, `src/charts/decision-charts.js` | Dashboard and analysis charts |
+| `src/i18n/localization.js`, `src/i18n/locale-dictionary.js` | Chinese and English interfaces |
+| `styles/mobile.css`, `src/ui/mobile.js`, `manifest.webmanifest` | Mobile layout, navigation, and home-screen launch |
+| `src/demo-mode.js` | Feature configuration for the public demo |
+
+GitHub Pages publishes the live demo from the root of the `main` branch.
+
+## Demo scope
+
+Calculations run in the browser, and project data stays in the current browser. Excel input import and Excel and Word exports are unavailable in the public demo. The sample project and results are intended for demonstrating the model and supporting preliminary analysis.
